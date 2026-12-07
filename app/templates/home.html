@@ -1,0 +1,28 @@
+{% include 'layout.html' %}
+
+<div class="container mt-5">
+    <h3>
+        Add input to chat with personal chatbot.
+    </h3>
+    <form action="/chat" method="POST">
+        <div>
+            <textarea name="user_input" rows="3" placeholder="Add input here" class="form-control"></textarea>
+            <button class="btn btn-primary mt-1" type="submit">Send</button>
+        </div>
+    </form>
+
+    <div>
+        <div class="card text-center mt-3">
+            <div class="card-header">
+                Chat History:
+            </div>
+            <div class="card-body">
+                {% for response in responses %}
+                    <div>
+                        - {{ response }}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
